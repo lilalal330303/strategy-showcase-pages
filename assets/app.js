@@ -183,7 +183,9 @@ function setupChart(container, initial, format = "nav") {
       const ticks = Math.min(points.length, width < 450 ? 3 : 5);
       for (let i = 0; i < ticks; i++) {
         const pos = Math.round(i / Math.max(1, ticks - 1) * (points.length - 1));
-        ctx.fillText(points[pos][0].slice(5), x(pos), bottom + 12);
+        const label = points[pos][0].slice(5);
+        const maxCenter = width - ctx.measureText(label).width / 2 - 2;
+        ctx.fillText(label, Math.min(x(pos), maxCenter), bottom + 12);
       }
     }
 

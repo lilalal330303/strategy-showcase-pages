@@ -155,6 +155,7 @@
       <output class="corr-tooltip" aria-live="polite" hidden></output><p class="corr-empty" hidden></p>`;
     const canvas = qs("canvas", container), tip = qs("output", container), empty = qs("p", container);
     const ctx = canvas.getContext("2d");
+    const axisFont = "11px " + getComputedStyle(canvas).fontFamily;
     let data, geometry, active = -1;
 
     function paint(progress) {
@@ -242,7 +243,7 @@
         const current = dots.findLast(point => point && point[0] <= frontier);
         if (current && progress > 0) mark(...current, palette.direct, progress < 1 ? 4 : 2.5);
       } else {
-        ctx.font = '11px "Microsoft YaHei UI", system-ui, sans-serif';
+        ctx.font = axisFont;
         ctx.fillStyle = palette.ink; ctx.textAlign = "center"; ctx.textBaseline = "top";
         ctx.fillText("策略 A 日收益率", (left + right) / 2, bottom + 29);
         const visible = Math.ceil(dots.length * progress);
@@ -265,6 +266,7 @@
     }
 
     const motion = window.chartMotion.create(container, paint, 920);
+    document.fonts.ready.then(motion.redraw);
     function clear() { active = -1; motion.redraw(); }
 
     function showNearest(event) {
