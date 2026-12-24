@@ -7,7 +7,7 @@
 }
 
 :root {
-  --display: "Noto Editorial SC", "Noto Serif SC", "Songti SC", "STSong", SimSun, serif;
+  --display: "Noto Editorial SC", "Noto Serif SC", "Songti SC", "STSong", SimSun, "Site Sans SC", serif;
   --bg: #0b1119;
   --surface: #111b27;
   --inset: #0d1621;

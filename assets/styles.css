@@ -1,3 +1,12 @@
+/* GB 2312 Han characters plus the site's Chinese text and punctuation. */
+@font-face {
+  font-family: "Site Sans SC";
+  src: url("noto-sans-sc-subset.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+3000-FFFF;
+}
+
 :root {
   color-scheme: dark;
   --bg: #0b1119;
@@ -38,8 +47,8 @@
   --chart-fade: #d6b37600;
   --feature-surface: linear-gradient(142deg,#172637 0%,#101b27 57%,#0f1823 100%);
   --paper-surface: linear-gradient(151deg,#232725 0%,#17212a 49%,#111c27 100%);
-  --sans: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
-  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  --sans: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", "Site Sans SC", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Site Sans SC", monospace;
   --curve: cubic-bezier(.2,.75,.25,1);
   --topbar-size: 76px;
   --width: 1260px;
